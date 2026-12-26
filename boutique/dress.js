@@ -3,21 +3,12 @@
  const outfit=all('#outfits button'),palette=all('.swatches button'),stage=one('#runway'),ring=one('#orbit'),thumbs=one('#views'),caption=one('#design');
  let garment=0,tone=0,angle=0,request=0;
  const names=[
- ['Royal blue · Zari border','Royal blue · Straight kurta','Royal blue · Silk pleats'],
- ['Ruby · Bridal veil','Ruby · Patiala suit','Ruby · Brocade sari'],
- ['Emerald · Mirror work','Emerald · Anarkali','Emerald · Copper border'],
- ['Violet · Layered organza','Violet · Palazzo suit','Violet · Floral embroidery'],
- ['Marigold · Bandhani','Marigold · Sharara','Marigold · Contrast border']
- ];
- const gu=[
- ['રોયલ બ્લૂ · ઝરીની કિનારી','રોયલ બ્લૂ · સીધો કુર્તો','રોયલ બ્લૂ · સિલ્ક સાડી'],
- ['રૂબી · લગ્નનો ઘૂંઘટ','રૂબી · પટિયાલા સૂટ','રૂબી · બ્રોકેડ સાડી'],
- ['લીલો · આભલાંનું કામ','લીલો · અનારકલી','લીલો · તાંબાની કિનારી'],
- ['જાંબલી · લેયરવાળો લહેંગો','જાંબલી · પ્લાઝો સૂટ','જાંબલી · ફૂલની ભરતકામવાળી સાડી'],
- ['કેસરી · બાંધણી','કેસરી · શરારા','કેસરી · લાલ કિનારી']
- ];
- const label=()=>caption.textContent=(document.documentElement.lang==='gu'?gu:names)[tone][garment];
- new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ ['Royal blue · Peacock sleeves','Royal blue · Printed flare','Royal blue · Kutch embroidery'],
+ ['Ruby · Bridal beadwork','Ruby · Anarkali','Ruby · Bandhani'],
+ ['Emerald · Puff sleeves','Emerald · Slit kurta','Emerald · Ajrakh'],
+ ['Violet · Floral lace','Violet · Tiered dress','Violet · Mirror work'],
+ ['Marigold · Haldi blouse','Marigold · Sharara','Marigold · Patchwork']];
+ const label=()=>caption.textContent=names[tone][garment];
  function go(i){
    const n=ring.children.length;if(!n)return;
    angle=(i%n+n)%n;
@@ -34,20 +25,20 @@
    const token=++request;
    outfit.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===garment)));
    palette.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===tone)));
-   const src=window.collection[tone?tone+2:garment];
+   const src=['blue','ruby','green','violet','yellow'][tone]+'-look.webp';
    if(!images.has(src)){const img=new Image();img.src=src;images.set(src,img)}
    const img=images.get(src);await img.decode();if(token!==request)return;
-   const cols=3,rows=tone?3:2,count=tone?3:6;
+   const cols=3,rows=3,count=3;
    const w=Math.floor(img.width/cols),h=Math.floor(img.height/rows);
    ring.replaceChildren();thumbs.replaceChildren();label();
    for(let i=0;i<count;i++){
     const panel=document.createElement('canvas'),b=document.createElement('button');
-    const bounds=[[0,h,2*h],[0,511,1023,1536],[0,509,1022,1536],[0,512,1024,1536],[0,491,1002,1536]][tone];
-    const row=tone?garment:Math.floor(i/3);
+    const bounds=[[0,456,981,1536],[0,472,980,1536],[0,468,1024,1536],[0,458,1023,1536],[0,475,1006,1536]][tone];
+    const row=garment;
     panel.width=w-6;panel.height=bounds[row+1]-bounds[row]-6;
     panel.getContext('2d').drawImage(img,i%3*w+3,bounds[row]+3,panel.width,panel.height,0,0,panel.width,panel.height);
     b.setAttribute('aria-label','View '+(i+1));b.onclick=()=>go(i);
-    b.style.backgroundImage='url('+panel.toDataURL('image/webp',.72)+')';
+    const mini=panel.cloneNode();mini.getContext('2d').drawImage(panel,0,0);mini.style.cssText='width:100%;height:100%;object-fit:cover;pointer-events:none';b.append(mini);
     ring.append(panel);thumbs.append(b)
    }
    go(0);
