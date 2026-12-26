@@ -3,19 +3,65 @@ const holder=document.querySelector('#dress'), canvas=holder.querySelector('canv
 let dragging=false,last=0,auto=!matchMedia('(prefers-reduced-motion: reduce)').matches,angle=.18,visible=false;
 const photo=document.querySelector('#catalog'),pc=photo.getContext('2d'),mode=document.querySelector('#mode'),views=document.querySelector('#views'),zoom=document.querySelector('#zoom');
 let index=0,enlarged=false,picked='#244bce',imageMode=true;
-const sheet=new Image();sheet.onload=paint;sheet.src=window.catalog;
 function dye(data,hex){let k=parseInt(hex.slice(1),16),col=[k>>16,(k>>8)&255,k&255],high=Math.max(...col),low=Math.min(...col);col=col.map(x=>(x-low)/(high-low));for(let i=0;i<data.length;i+=4){let r=data[i],g=data[i+1],b=data[i+2],v=b-Math.max(r,g),a=Math.min(1,Math.max(0,(v-3)/19));if(!a)continue;let min=Math.min(r,g),brightness=(b-min)*1.13;for(let j=0;j<3;j++)data[i+j]=data[i+j]*(1-a)+a*(min+brightness*col[j])}}
-function paint(){if(!sheet.naturalWidth)return;let w=sheet.width/3,h=sheet.height/2;photo.width=w-4;photo.height=h-4;pc.drawImage(sheet,index%3*w+2,Math.floor(index/3)*h+2,w-4,h-4,0,0,w-4,h-4);let frame=pc.getImageData(0,0,w-4,h-4);dye(frame.data,picked);pc.putImageData(frame,0,0);views.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===index))}
-function go(i){index=(i+6)%6;paint()}
-for(let i=0;i<6;i++){const b=document.createElement('button');b.setAttribute('aria-label','View '+(i+1));b.style.backgroundImage='url('+window.catalog+')';b.style.backgroundPosition=(i%3*50)+'% '+(i<3?0:100)+'%';b.onclick=()=>go(i);views.appendChild(b)}
-let x0=0,start=0;photo.onpointerdown=e=>{x0=e.clientX;start=index;photo.setPointerCapture(e.pointerId)};photo.onpointermove=e=>{if(photo.hasPointerCapture(e.pointerId)){let n=start+Math.round((x0-e.clientX)/45);if((n+60)%6!==index)go(n+60)}if(enlarged){let rect=photo.parentNode.getBoundingClientRect();photo.style.transformOrigin='50% '+Math.min(100,Math.max(0,100*(e.clientY-rect.top)/rect.height))+'%'}};
-photo.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(index+(e.key==='ArrowLeft'?-1:1))}};
+let viewMode=0,look=0,steps=0,refreshGarment=null,loading=false;
+const outfits=[...document.querySelectorAll('#outfits button')],runway=document.querySelector('#runway'),orbit=document.querySelector('#orbit'),sheets=window.looks.map(src=>{const img=new Image();img.src=src;return img});
+const frames=[],thumbs=[];
+for(let i=0;i<6;i++){
+ const b=document.createElement('button');b.setAttribute('aria-label','View '+(i+1));b.onclick=()=>go(i);views.append(b);thumbs.push(b);
+ const panel=document.createElement('canvas');orbit.append(panel);frames.push(panel);
+}
+function display(){
+ frames.forEach((el,i)=>{
+  const k=((i-index+9)%6)-3;
+  el.style.transform='translate(-50%,-50%) translateX('+(k*92)+'%) translateZ('+(-Math.abs(k)*95)+'px) rotateY('+(-k*32)+'deg)';
+  el.style.opacity=Math.abs(k)>1?'0':k?'.63':'1';
+  thumbs[i].setAttribute('aria-pressed',String(i===index))
+ });
+ photo.width=frames[index].width;photo.height=frames[index].height;
+ pc.drawImage(frames[index],0,0)
+}
+function paint(){
+ const s=sheets[look];if(!s.naturalWidth){s.onload=paint;return}
+ let w=Math.floor(s.naturalWidth/3),h=Math.floor(s.naturalHeight/2);
+ frames.forEach((el,i)=>{
+  el.width=w-6;el.height=h-6;
+  const ctx=el.getContext('2d',{willReadFrequently:true});
+  ctx.drawImage(s,i%3*w+3,Math.floor(i/3)*h+3,w-6,h-6,0,0,w-6,h-6);
+  if(picked!=='#244bce'){const pix=ctx.getImageData(0,0,w-6,h-6);dye(pix.data,picked);ctx.putImageData(pix,0,0)}
+  thumbs[i].style.backgroundImage='url('+el.toDataURL('image/webp',.65)+')'
+ });display()
+}
+function go(i){index=((i%6)+6)%6;display()}
+function selectMode(n){
+ viewMode=n;imageMode=n!==2;holder.classList.toggle('isPhoto',imageMode);holder.classList.toggle('showroom',n===1);runway.hidden=n!==1;
+ [...mode.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(j===n)));
+ if(n===2){
+ if(refreshGarment)refreshGarment();
+ else if(!loading){loading=true;const tag=document.createElement('script');tag.src='three.min.js';tag.onload=initGarment;tag.onerror=()=>{selectMode(1);loading=false};document.head.append(tag)}
+ }else display()
+}
+[...mode.children].forEach((b,i)=>b.onclick=()=>selectMode(i));
+outfits.forEach((b,i)=>b.onclick=()=>{
+ look=i;outfits.forEach(x=>x.setAttribute('aria-pressed',String(b===x)));mode.children[2].hidden=look!==0;
+ if(viewMode===2&&look!==0)selectMode(1);
+ enlarged=false;photo.style.transform='';zoom.textContent='+';paint()
+});
+buttons.forEach(b=>b.onclick=()=>{
+ buttons.forEach(x=>x.setAttribute('aria-pressed',String(b===x)));b.dataset.picked='true';picked=b.dataset.color;paint();if(viewMode===2&&refreshGarment)refreshGarment()
+});
 zoom.onclick=()=>{enlarged=!enlarged;photo.style.transform=enlarged?'scale(1.65)':'none';zoom.textContent=enlarged?'−':'+'};
-function chooseMode(isPic){imageMode=isPic;holder.classList.toggle('isPhoto',isPic);mode.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===Number(!isPic))));if(isPic)paint();else resize()}
-mode.children[0].onclick=()=>chooseMode(true);mode.children[1].onclick=()=>chooseMode(false);
-document.querySelector('#prevLook').onclick=()=>go(index-1);document.querySelector('#nextLook').onclick=()=>go(index+1)
+for(const el of [photo,runway]){
+ let x0=0,start=0;
+ el.onpointerdown=e=>{x0=e.clientX;start=index;el.setPointerCapture(e.pointerId)};
+ el.onpointermove=e=>{if(el.hasPointerCapture(e.pointerId)){const n=start+Math.round((x0-e.clientX)/55);if(((n%6)+6)%6!==index)go(n)}
+ if(enlarged&&el===photo){let r=el.parentElement.getBoundingClientRect();el.style.transformOrigin='50% '+Math.max(0,Math.min(100,(e.clientY-r.top)/r.height*100))+'%'}};
+ el.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();go(index+(e.key==='ArrowLeft'?-1:1))}}
+}
+document.querySelector('#prevLook').onclick=()=>go(index-1);document.querySelector('#nextLook').onclick=()=>go(index+1);
+paint();selectMode(1);
 
-
+function initGarment(){
 const T=THREE,scene=new T.Scene(),camera=new T.PerspectiveCamera(31,1,.1,100),model=new T.Group();scene.add(model);camera.position.set(0,.4,8.6);camera.lookAt(0,0,0);
 const material=(color,metalness=.1,roughness=.52)=>new T.MeshStandardMaterial({color,metalness,roughness,side:T.DoubleSide});
 const silk=material('#244bce',.27,.39),gold=material('#ffd48a',.56,.29),dummy=material('#d6b796'),dark=material('#543b2c'),thread=material('#fff1c8',.23);
@@ -44,11 +90,11 @@ tex.wrapS=T.RepeatWrapping;tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=8;
 function updateFabric(){if(!weaveImg.naturalWidth)return;texEl.width=texEl.height=1024;tx.drawImage(weaveImg,0,0,1024,1024);let pixels=tx.getImageData(0,0,1024,1024);dye(pixels.data,picked);tx.putImageData(pixels,0,0);tex.needsUpdate=true;silk.color.set(0xffffff);silk.map=tex;silk.bumpMap=tex;silk.bumpScale=.003;silk.roughness=.54;silk.metalness=.09;silk.needsUpdate=true;draw()}
 weaveImg.onload=updateFabric;weaveImg.src=window.weave;
 scene.add(new T.HemisphereLight(0xfffaff,0xdeebff,1.72));for(let [x,y,z,p] of [[4,4,5,2.25],[-3,3,-4,3.4],[-4,1,3,.74]]){let l=new T.DirectionalLight(0xfff5ec,p);l.position.set(x,y,z);scene.add(l)}
-buttons.forEach(b=>b.onclick=()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));b.dataset.picked='true';picked=b.dataset.color;paint()});let renderer,ctx;
+let renderer,ctx;
 if(canvas.getContext('webgl2',{antialias:true,alpha:true})){renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.8))}
-else {mode.hidden=true;return}
+else {mode.children[2].hidden=true;selectMode(1);return}
 function resize(){let w=holder.clientWidth,h=holder.clientHeight-56;camera.aspect=w/h;camera.position.z=Math.max(8.6,6.1/camera.aspect);camera.updateProjectionMatrix();if(renderer)renderer.setSize(w,h,false);else{canvas.width=w;canvas.height=h}draw()}
-function draw(){if(imageMode)return;model.rotation.y=angle;if(renderer){renderer.render(scene,camera);return}
+function draw(){if(viewMode!==2)return;model.rotation.y=angle;if(renderer){renderer.render(scene,camera);return}
 }
 function state(){spin.textContent=auto?'Ⅱ':'▶';spin.setAttribute('aria-label',auto?'Pause rotation':'Rotate dress')}
 spin.onclick=()=>{auto=!auto;state()};state();
@@ -56,7 +102,7 @@ canvas.onpointerdown=e=>{dragging=true;last=e.clientX;canvas.setPointerCapture(e
 canvas.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();auto=false;state();angle+=e.key==='ArrowLeft'?-.3:.3;draw()}};
 buttons.forEach(b=>b.onclick=()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));b.dataset.picked="true";picked=b.dataset.color;paint();updateFabric()});
 new ResizeObserver(resize).observe(holder);new IntersectionObserver(([e])=>visible=e.isIntersecting).observe(holder);let prev=0;
-function frame(now){if(!imageMode&&visible&&auto&&now-prev>(renderer?25:84)){angle+=Math.min(110,now-prev)*.00056;draw();prev=now}requestAnimationFrame(frame)}resize();requestAnimationFrame(frame)
+function frame(now){if(viewMode===2&&visible&&auto&&now-prev>(renderer?25:84)){angle+=Math.min(110,now-prev)*.00056;draw();prev=now}requestAnimationFrame(frame)}resize();requestAnimationFrame(frame)
+
+refreshGarment=()=>{updateFabric();resize()};}
 })();
-
-
