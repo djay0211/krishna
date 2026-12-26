@@ -139,3 +139,5 @@ footer .credits{font-size:13px;align-items:center;gap:10px}
 }
 @media(max-width:385px){.hero .playback{width:84%;gap:5px;padding-inline:5px}.hero .playback button,.hero .playback button[aria-pressed=true]{font-size:11px}}
 @media(max-width:700px){.hero .playback{bottom:auto;height:43px;transform:translateX(-50%)}}
+
+.hero .reel video[src="dress.mp4"]{object-position:50% 8%}
