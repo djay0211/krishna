@@ -28,7 +28,7 @@ header,header.solid{color:var(--ink);background:#fff;border-bottom:1px solid #14
 #film video{object-fit:contain;height:clamp(390px,72svh,640px);width:auto;max-width:100%;aspect-ratio:9/16;justify-self:center;border-radius:6px;background:#0a2256}footer div{row-gap:12px}footer div a:hover{text-decoration:underline}
 
 .reel{position:absolute;inset:0 0 0 50%;overflow:hidden;display:flex;align-items:center;justify-content:center;isolation:isolate;background:#dac2ae}
-.reel:before{content:"";position:absolute;inset:-15%;background:linear-gradient(#27150830,#331c0d30),url(lehenga.webp) center/cover;filter:blur(29px);z-index:-1}
+.reel:before{content:"";position:absolute;inset:-15%;background:linear-gradient(#27150830,#331c0d30),url(bridal.webp) center/cover;filter:blur(29px);z-index:-1}
 .reel video{height:100%;width:auto;max-width:100%;object-fit:contain;display:block;box-shadow:0 0 46px #32140630}
 .playback{gap:12px}.playback button[aria-label="Fashion video"] b{height:19px;width:23px;clip-path:polygon(22% 5%,92% 50%,22% 95%)}.playback button[aria-pressed=true] b{background:#1646cb}
 #outfits{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}
@@ -62,3 +62,43 @@ header,header.solid{color:var(--ink);background:#fff;border-bottom:1px solid #14
 }
 @media(max-width:365px){#mode button,#outfits button{font-size:13px;padding:6px 9px}}
 
+
+html{--ink:#152641;--gold:#936634;--paper:#fffcf6;--champ:#f0d19e;--ice:#f7f1e7}
+header,header.solid,nav.open{background:var(--paper);color:var(--ink)}
+.brand .mark,nav a.active,.hero .tag,.hero h1 i,.tag{color:var(--gold)}
+nav a.active:after,.tag:before,.center .tag:after{background:var(--gold)}
+.hero{background:radial-gradient(ellipse at 68% 48%,#eadbc3,transparent 44%),linear-gradient(112deg,#fffdf7,#f5ecdf 74%,#e4d3b7);min-height:clamp(605px,49vw,850px);padding-left:8%}
+.hero h1{font-size:clamp(75px,8.4vw,155px);letter-spacing:-.05em}
+.hero h1 i{font-weight:400}.hero p,.story p,details p{color:#404959}
+.hero .cta,.tools .cta,.cta,#outfits button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.hero .cta:hover,.tools .cta:hover,.cta:hover{background:#775022;color:white}
+.hero .link{color:var(--ink)}
+.reel,.hero img{position:absolute;left:auto;right:10%;top:4%;width:36%;height:92%;border-radius:49% 49% 3px 3px / 35% 35% 3px 3px;outline:1px solid #b28b53;outline-offset:9px;overflow:hidden}
+.reel:before{display:none}.reel video{height:100%;width:100%;object-fit:cover;object-position:center 35%;box-shadow:none}
+.hero img.on{animation:none;object-position:66% 25%}
+.hero:after{content:'✦';font-size:clamp(60px,7vw,120px);color:#b38a4b;line-height:1;position:absolute;inset:12% 9% auto auto;z-index:1;pointer-events:none}
+.playback{left:8%}.playback button[aria-pressed=true] b,.playing .selected b:after{background:#936634}
+.playback b,.playing .selected b{background:#d8c9b3}
+.ribbon,#contact,.seal{background:#14243d}.strip,.strip b{color:#f2d5a2}
+#studio{background:var(--paper);padding-block:54px}
+#outfits{flex-wrap:nowrap;gap:6px}
+#outfits button{padding:10px clamp(9px,1.2vw,20px);border-color:#d6ccbc;white-space:nowrap}
+#outfits button:hover{border-color:var(--gold)}
+#design{color:var(--gold);font:italic 22px Georgia,serif;margin:0 0 14px}
+.swatches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:420px;gap:4px;margin:15px 0 28px}
+.swatches button{font-size:13px;color:var(--ink)}
+.swatches button:before{height:34px;width:34px}
+#runway{height:calc(100% - 82px)}
+#dress #views button{border-radius:4px;background-color:#eee7df}
+#dress #views button[aria-pressed=true]{outline-color:var(--gold)}
+#orbit canvas{border-radius:5px;box-shadow:0 4px 18px #42260a1f}
+#services{background:#f4eee4}
+#contact .tag,#contact a:not(.cta),form small{color:#efd7ae}
+#contact .cta{color:var(--ink);background:#fbebd3}
+@media(max-width:950px){.hero h1{font-size:8.6vw}.hero{padding-left:5%}.reel,.hero img{right:6%;width:40%;height:85%;top:7.5%}.hero:after{right:5%}#outfits button{font-size:13px}.swatches button{font-size:12px}}
+@media(max-width:700px){.hero{padding:0;--ht:clamp(350px,105vw,540px)}.reel,.hero img{width:84%;right:8%;height:var(--ht);top:20px;outline-offset:5px}.hero:after{right:5%;top:9%;font-size:51px}.hero .copy{margin-top:calc(var(--ht) + 25px);padding:28px 7% 32px}.hero h1{font-size:14vw}.hero h1 i{font-size:.86em}.playback{top:calc(var(--ht) - 26px);left:50%;transform:translateX(-50%);background:#121923ad}.playback button[aria-pressed=true] b{background:white}
+#studio{padding-block:34px}#studio h2{font-size:36px}#studio #outfits{margin:5px 0}#studio #dress{height:clamp(390px,56svh,540px)}#studio #design{order:5;text-align:center;margin:7px 0 2px;font-size:19px}#studio .swatches{order:6;width:100%;align-self:center;margin:8px 0 15px}#studio .cta{order:7}#runway{height:calc(100% - 66px)}.swatches button:before{width:30px;height:30px}.swatches button{font-size:12px}.hero .actions{gap:17px}.hero .cta{padding:13px 17px}}
+@media(max-width:360px){.swatches button{font-size:11px}#outfits button{font-size:12px}}
+@media(max-width:700px){#studio{padding-block:24px;gap:7px}#studio #dress{height:clamp(310px,45svh,445px)}#studio p{font-size:14px;line-height:1.4}#studio #design{margin:4px 0 0}#studio .swatches{margin:6px 0 10px}#studio h2{font-size:32px}#studio .swatches button{gap:4px}}
+@media(min-width:701px) and (max-width:980px){#studio{padding-inline:4%;gap:4%}.swatches button{font-size:11px}.swatches{gap:0}}
+.hero img:not(.on){opacity:0}
