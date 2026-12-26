@@ -12,3 +12,8 @@ for (const js of ['dress.js','fabric.js']) new Function(read(js))
 new Function(html.split('<script>').pop().split('</script>')[0])
 JSON.parse(html.split('application/ld+json">')[1].split('</script>')[0])
 console.log('Boutique static files verified')
+if (process.argv.includes('--output')) {
+  const out = path.join(__dirname, 'dist')
+  if (!process.env.VERCEL) throw Error('Output only runs in Vercel build environment')
+  fs.cpSync(root, out, { recursive: true })
+}

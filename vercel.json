@@ -1,6 +1,5 @@
 {
-  "framework": null,
-  "installCommand": "node --version",
-  "buildCommand": "node verify-boutique.cjs",
-  "outputDirectory": "boutique"
+  "ignoreCommand": "if [ \"$VERCEL_PROJECT_NAME\" = krishnanadiad ] || [ \"$VERCEL_PROJECT_PRODUCTION_URL\" = krishnanadiad.vercel.app ]; then exit 1; fi; git diff --quiet HEAD^ HEAD -- . ':!boutique' ':!verify-boutique.cjs' ':!vercel.json'",
+  "buildCommand": "if [ \"$VERCEL_PROJECT_NAME\" = krishnanadiad ] || [ \"$VERCEL_PROJECT_PRODUCTION_URL\" = krishnanadiad.vercel.app ]; then node verify-boutique.cjs --output; else npm run build; fi",
+  "outputDirectory": "dist"
 }
