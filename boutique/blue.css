@@ -157,3 +157,10 @@ footer .service-links{flex-basis:100%;padding-top:18px;border-top:1px solid #b39
 .review-card>div{max-width:560px}.review-card p{line-height:1.6;margin:16px 0 24px}.review-card h2{margin-bottom:12px}
 .review-card img{display:block;border-radius:6px;box-shadow:0 6px 26px #40261312}
 @media(max-width:650px){.review-card>a{display:none}.review-card{padding-block:40px}.review-card .cta{font-size:14px}}
+
+#contact .message-backup{grid-column:1/-1;min-width:0;border:1px solid #ffffff45;border-radius:12px;padding:14px}
+#contact .message-backup[hidden]{display:none}
+#contact #copy-message{background:#fff8e9;color:#14243d;border-radius:20px;padding:10px 18px;font-size:15px}
+#contact .message-backup details{padding:14px 0 0;border:0}
+#contact .message-backup summary{font:16px Arial;color:#ffe1a8}
+#contact #message-preview{font:15px/1.6 Arial;white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0 0;color:white;user-select:text}
