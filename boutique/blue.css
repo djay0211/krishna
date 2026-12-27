@@ -143,7 +143,9 @@ footer .credits{font-size:13px;align-items:center;gap:10px}
 .hero .reel video[src="dress.mp4"]{object-position:50% 8%}
 
 #gallery.loaded .grid .fashion,dialog .fashion.loaded{background-image:url('lookbook.webp')}
-#contact form small[aria-live]{display:block;margin-top:8px;color:#6d4520}#contact form small[hidden]{display:none}
+#contact form small[aria-live]{display:block;margin-top:8px;color:#ffe1a8;text-align:left;font-size:15px}#contact form small[hidden]{display:none}
 @media(max-width:950px){.booking-visible .float,body:has(form:focus-within) .float{display:none}#contact input,#contact textarea,#contact select{font-size:16px}}
 
 footer .service-links{flex-basis:100%;padding-top:18px;border-top:1px solid #b399703d;line-height:1.6} #contact form{scroll-margin-top:100px}
+
+.seal{overflow:hidden} @media(max-width:480px){#about .seal{right:0}}

@@ -293,7 +293,7 @@ addEventListener('scroll',scrollCheck,{passive:true});scrollCheck();
 const fitting=$('#contact form'),service=fitting.elements.service,phone=fitting.elements.phone;
 const note=document.createElement('small');
 note.setAttribute('aria-live','polite');
-service.after(note);
+note.id='design-note';service.setAttribute('aria-describedby',note.id);service.closest('label').after(note);
 let selectedDesign=null;
 function clearDesign(){selectedDesign=null;note.textContent='';note.hidden=true}
 clearDesign();
