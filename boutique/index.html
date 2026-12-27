@@ -429,7 +429,8 @@ fitting.onsubmit=e=>{
  validatePhone();
  if(!fitting.reportValidity())return;
  const data=new FormData(fitting);
- const msg=['Hello Krishna Tailors, I would like to arrange a fitting.',
+ const greeting=service.value==='Dress Material'?'Hello Krishna Tailors, I would like to enquire about available dress materials, colours and prices.':service.value==='Saree Fall & Pico'?'Hello Krishna Tailors, I would like to enquire about saree fall and pico finishing.':'Hello Krishna Tailors, I would like to arrange a fitting.';
+ const msg=[greeting,
  'Name: '+data.get('customer').trim(),'Phone: '+phone.value.trim(),
  data.get('email')&&'Email: '+data.get('email').trim(),'Service: '+service.value,
  selectedDesign?.service===service.value&&'Design: '+selectedDesign.label,
