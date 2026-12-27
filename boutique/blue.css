@@ -164,3 +164,12 @@ footer .service-links{flex-basis:100%;padding-top:18px;border-top:1px solid #b39
 #contact .message-backup details{padding:14px 0 0;border:0}
 #contact .message-backup summary{font:16px Arial;color:#ffe1a8}
 #contact #message-preview{font:15px/1.6 Arial;white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0 0;color:white;user-select:text}
+
+#studio #outfits{display:flex;flex-wrap:wrap;gap:8px;max-width:450px}
+#studio #outfits button{font-size:14px;min-height:40px;padding:8px 14px}
+#studio #outfits button:focus-visible{outline:2px solid #997343;outline-offset:2px}
+@media(max-width:700px){
+ #studio #outfits{align-self:center;max-width:365px;gap:7px 5px}
+ #studio #outfits button{font-size:13px;min-height:38px;padding:7px 11px}
+}
+@media(max-width:385px){#studio #outfits button{font-size:12px;padding-inline:8px}}

@@ -275,7 +275,7 @@ header{position:fixed;top:0;left:0;right:0;height:80px;background:linear-gradien
 @media(max-width:1050px){nav{display:none;background:#310b16;position:absolute;top:100%;left:0;width:100%;padding:24px}nav.open{display:flex;flex-direction:column;gap:19px}.menu{display:block;font-size:24px}.copy{width:70%}.hero img{object-position:62% center}}
 @media(max-width:700px){header{height:68px;background:#260612bb}.brand span{font-size:23px}.brand small{font-size:8px}.tools .cta{display:none}.hero{min-height:max(730px,94svh);padding:325px 6% 90px;align-items:end}.hero img{height:76%;object-position:73% 28%}.hero:after{background:linear-gradient(0deg,#250510 24%,#250510da 37%,#25051050 55%,transparent 74%)}.copy{width:100%}.hero .tag{display:flex;letter-spacing:1.8px;font-size:11px}.hero p{font-size:16px;margin-bottom:22px}.hero h1{font-size:17vw;margin:20px 0}.hero h1 i{font-size:.8em}.actions{gap:18px}.playback{bottom:26px;left:6%}.playback button:not(:first-child){width:37px}.split,#services{grid-template-columns:1fr;gap:32px}.seal{right:-12px;width:116px}.timeline{grid-template-columns:1fr 1fr;gap:25px 0;margin-top:38px}.grid{grid-template-columns:1fr 1fr;gap:10px}.grid button:nth-child(n){transform:none}.grid button span{font-size:17px;padding:40px 10px 12px}.grid img{aspect-ratio:3/4}#gallery{padding-bottom:56px}.float{width:48px;height:48px;right:16px;bottom:16px}footer{padding-right:62px}.hero:lang(gu) h1{font-size:14vw}.stats strong{font-size:38px}.actions .cta{padding:13px 16px}}
 @media(prefers-reduced-motion:reduce){.hero img.on{animation:none}.playing .selected b{background:white}}
-.hero img.on{animation-play-state:var(--play,running)}.grid button.hidden{opacity:0;transform:translateY(60px)}.grid button{transition-delay:.06s}dialog #close{display:grid;place-items:center;line-height:1} </style><link rel="stylesheet" href="blue.css"><script defer src="analytics.js"></script>
+.hero img.on{animation-play-state:var(--play,running)}.grid button.hidden{opacity:0;transform:translateY(60px)}.grid button{transition-delay:.06s}dialog #close{display:grid;place-items:center;line-height:1} </style><link rel="stylesheet" href="blue.css?v=7"><script defer src="analytics.js"></script>
 </head><body id="home"><header>
 <a class="brand" href="#home"><svg class="mark" viewBox="0 0 54 62" aria-hidden="true"><path d="M27 55Q1 45 3 19Q23 25 27 55Q31 25 51 19Q53 45 27 55ZM27 55Q6 24 27 3Q48 24 27 55ZM27 55V18M5 51Q27 61 49 51"/></svg><span>Krishna<small>Tailors &amp; Dress Material</small></span></a>
 <nav><a href="#home"><span>Home</span></a><a href="#about"><span>About Us</span></a><a href="#services"><span>Services</span></a><a href="#studio"><span>3D Gallery</span></a><a href="#gallery"><span>Gallery</span></a><a href="#contact"><span>Contact Us</span></a></nav><div class="tools"><a class="cta" href="#contact"><span>Book Now</span></a><button class="menu" aria-label="Menu" aria-expanded="false">☰</button></div></header>
@@ -285,10 +285,14 @@ header{position:fixed;top:0;left:0;right:0;height:80px;background:linear-gradien
 <div class="actions"><a href="#contact" class="cta"><span>Book a Fitting</span></a><a class="link" href="#studio"><span>Explore outfits</span></a></div></div>
 <div class="playback"><button id="pause" aria-label="Pause video">Ⅱ</button><button type="button">Bridal</button><button type="button">Blouse</button><button type="button">Dress</button><button type="button">Chaniya Choli</button></div></section>
 <div class="ribbon" aria-hidden="true"></div>
-<section id="studio" class="split"><div class="reveal"><div class="tag"><span>3D Gallery</span></div><h2><span>Choose your look</span></h2><p><span>Choose a colour to include that design in your fitting request. Swipe to see another angle.</span></p>
-<div id="outfits" role="group" aria-label="Outfit">
-<button aria-pressed="true" data-look="0"><span>Blouse</span></button><button aria-pressed="false" data-look="1"><span>Dress</span></button><button aria-pressed="false" data-look="2"><span>Chaniya Choli</span></button>
-</div>
+<section id="studio" class="split"><div class="reveal"><div class="tag"><span>3D Gallery</span></div><h2><span>Choose your look</span></h2><p><span>Choose a colour to add the design to your fitting request. Swipe for three views.</span></p>
+<div id="outfits" role="group" aria-label="Outfit"><button type="button" aria-pressed="true" data-look="0" data-booking="Blouse Stitching"><span>Blouse</span></button>
+<button type="button" aria-pressed="false" data-look="1" data-booking="Dress Stitching"><span>Dress</span></button>
+<button type="button" aria-pressed="false" data-look="2" data-booking="Chaniya Choli"><span>Chaniya Choli</span></button>
+<button type="button" aria-pressed="false" data-look="3" data-booking="Kurti Stitching"><span>Kurti</span></button>
+<button type="button" aria-pressed="false" data-look="4" data-booking="Suit Stitching"><span>Punjabi Suit</span></button>
+<button type="button" aria-pressed="false" data-look="5" data-booking="Gown Stitching"><span>Gown</span></button>
+<button type="button" aria-pressed="false" data-look="6" data-booking="Bridal Wear"><span>Bridal Lehenga</span></button></div>
 <div id="design" aria-live="polite"></div><div class="swatches"><button data-color="#244bce" style="--sw:#244bce" aria-pressed="true"><span>Royal blue</span></button><button data-color="#a30a46" style="--sw:#a30a46" aria-pressed="false"><span>Ruby</span></button><button data-color="#007763" style="--sw:#007763" aria-pressed="false"><span>Emerald</span></button><button data-color="#8852bf" style="--sw:#8852bf" aria-pressed="false"><span>Violet</span></button><button data-color="#d67a0a" style="--sw:#d67a0a" aria-pressed="false"><span>Marigold</span></button></div>
 <a href="#contact" class="cta"><span>Book a Fitting</span></a></div>
 <div id="dress" class="isPhoto showroom">
@@ -325,7 +329,7 @@ header{position:fixed;top:0;left:0;right:0;height:80px;background:linear-gradien
 <iframe loading="lazy" title="Nadiad shop area" src="https://www.google.com/maps?q=Juna+Dumaral+Road,+Vaishali+Cinema+Rd,+Nadiad,+Gujarat+387001&amp;output=embed"></iframe></section></main>
 <footer>© Krishna Tailors &amp; Dress Material · Nadiad <div class="credits">Films on Pexels <a href="https://www.pexels.com/video/a-woman-in-traditional-indian-attire-posing-for-the-camera-28520947/">Blouse</a><a href="https://www.pexels.com/video/27433104/">Dress</a><a href="https://www.pexels.com/video/elegant-woman-twirling-at-historic-palace-36591890/">Chaniya Choli</a><a href="https://www.pexels.com/video/elegant-indian-bride-in-traditional-attire-29575338/">Bridal</a></div><div><a href="#home"><span>Home</span></a><a href="#about"><span>About Us</span></a><a href="#services"><span>Services</span></a><a href="#studio"><span>3D Gallery</span></a><a href="#gallery"><span>Gallery</span></a><a href="#contact"><span>Contact Us</span></a><a href="tailor-dress-material-nadiad.html"><span>Tailoring &amp; dress material in Nadiad</span></a><a href="tailor-dress-material-nadiad.html#visit">Visiting from Anand, Vadodara or Ahmedabad?</a></div><div class="service-links"><a href="blouse-stitching-nadiad.html">Designer blouse stitching</a><a href="bridal-wear-nadiad.html">Bridal tailoring</a><a href="dress-stitching-nadiad.html">Custom dress stitching</a><a href="chaniya-choli-nadiad.html">Chaniya choli stitching</a><a href="punjabi-suit-nadiad.html">Punjabi suit and kurti stitching</a><a href="alterations-nadiad.html">Ladies clothing alterations</a><a href="dress-material-nadiad.html">Dress material selection</a></div></footer><a class="float" aria-label="WhatsApp" href="https://wa.me/919427548302"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 17A10 10 0 1 1 8 21L2 22Z"/><path fill="currentColor" stroke="none" d="M7 6Q5 8 7 12T15 18Q19 18 18 15L15 13L13 15Q10 13 9 11L11 9L9 6Z"/></svg></a>
 <dialog><div class="fashion"></div><button id="close" aria-label="Close">×</button><div class="caption"><button aria-label="Previous">‹</button><span></span><button aria-label="Next">›</button></div></dialog>
-<script defer src="dress.js"></script><script>
+<script defer src="dress.js?v=7"></script><script>
 if(location.pathname==='/index.html')history.replaceState(null,'','/'+location.search+location.hash);
 const gallery=["Ruby dori blouse","Emerald sweetheart","Pearl puff sleeves","Peach Anarkali","Indigo Ajrakh kurta","Golden sharara","Bandhani flare","Kutch mirror work","Bridal panetar"],services=["Blouse Stitching","Dress Material","Dress Stitching","Kurti Stitching","Suit Stitching","Gown Stitching","Chaniya Choli","Saree Fall & Pico","Bridal Wear","Custom Fitting","Designer Wear","Alterations"],$=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],menu=$('.menu'),nav=$('nav'),d=$('dialog'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let idx=0,slide=0,playing=!reduced&&!navigator.connection?.saveData,timer;
@@ -391,7 +395,7 @@ function clearDesign(){selectedDesign=null;note.textContent='';note.hidden=true}
 clearDesign();
 service.addEventListener('change',clearDesign);
 fitting.addEventListener('reset',clearDesign);
-const categories=['Blouse Stitching','Dress Stitching','Chaniya Choli'];
+
 function chooseService(name){
  clearDesign();
  if([...service.options].some(o=>o.value===name))service.value=name;
@@ -408,7 +412,7 @@ all('a[href="#contact"]').forEach(link=>link.addEventListener('click',()=>{
  const design=$('#design');
  const choice=$('#outfits [aria-pressed="true"]');
  if(!choice)return;
- chooseService(categories[Number(choice.dataset.look)]);
+ chooseService(choice.dataset.booking);
  if(design?.dataset.chosen==='yes'&&design.textContent.trim()){
    selectedDesign={service:service.value,label:design.textContent.trim()};
    note.hidden=false;note.textContent='Design: '+selectedDesign.label;
@@ -416,7 +420,7 @@ all('a[href="#contact"]').forEach(link=>link.addEventListener('click',()=>{
 }));
 all('#outfits button,.swatches button').forEach(btn=>btn.addEventListener('click',()=>{
  const choice=btn.closest('#outfits')?btn:$('#outfits [aria-pressed="true"]');
- if(choice)chooseService(categories[Number(choice.dataset.look)]);
+ if(choice)chooseService(choice.dataset.booking);
 }));
 function validatePhone(){
  const digits=phone.value.trim().replace(/^(?:\+91[ -]?|0)?([6-9]\d{4})[ -]?(\d{5})$/,'$1$2');

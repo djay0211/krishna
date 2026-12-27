@@ -8,7 +8,16 @@
  ['Emerald · Puff sleeves','Emerald · Slit kurta','Emerald · Ajrakh'],
  ['Violet · Floral lace','Violet · Tiered dress','Violet · Mirror work'],
  ['Marigold · Haldi blouse','Marigold · Sharara','Marigold · Patchwork']];
- const label=()=>caption.textContent=names[tone][garment];
+ const looks=[
+   ['kurti','Indigo print','Floral A-line','High-low hem','Lace yoke','Block-print flare'],
+   ['punjabi','Phulkari Patiala','Jacket suit','Gold palazzo suit','Scalloped dupatta','Floral salwar'],
+   ['gown','Velvet ball gown','Sequin mermaid','Satin drape','Tiered tulle','Floral gown'],
+   ['lehenga','Gold brocade','Bridal zardozi','Peacock lehenga','Silver florals','Coral embroidery']
+ ];
+ function label(){
+   const look=looks[garment-3];
+   caption.textContent=look ? palette[tone].textContent.trim()+' · '+look[tone+1] : names[tone][garment];
+ }
  function go(i){
    const n=ring.children.length;if(!n)return;
    angle=(i%n+n)%n;
@@ -25,19 +34,20 @@
    const token=++request;label();
    outfit.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===garment)));
    palette.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===tone)));
-   const src=['blue','ruby','green','violet','yellow'][tone]+'-look.webp';
+   const look=looks[garment-3];
+   const src=look?look[0]+'-look.webp':['blue','ruby','green','violet','yellow'][tone]+'-look.webp';
    if(!images.has(src)){const img=new Image();img.src=src;images.set(src,img)}
    const img=images.get(src);try{await img.decode()}catch{if(token===request){ring.replaceChildren();thumbs.replaceChildren();ring.textContent='Preview unavailable';}return}if(token!==request)return;
-   const cols=3,rows=3,count=3;
-   const w=Math.floor(img.width/cols),h=Math.floor(img.height/rows);
+   const cols=3,count=3;
+   const w=Math.floor(img.width/cols);
    ring.replaceChildren();thumbs.replaceChildren();
    for(let i=0;i<count;i++){
     const panel=document.createElement('canvas'),b=document.createElement('button');
-    const bounds=[[0,456,981,1536],[0,472,980,1536],[0,468,1024,1536],[0,458,1023,1536],[0,475,1006,1536]][tone];
-    const row=garment;
-    panel.width=w-6;panel.height=bounds[row+1]-bounds[row]-6;
-    panel.getContext('2d').drawImage(img,i%3*w+3,bounds[row]+3,panel.width,panel.height,0,0,panel.width,panel.height);
-    b.setAttribute('aria-label','View '+(i+1));b.onclick=()=>go(i);
+    const bounds=look?Array.from({length:6},(_,j)=>Math.round(j*img.height/5)):[[0,456,981,1536],[0,472,980,1536],[0,468,1024,1536],[0,458,1023,1536],[0,475,1006,1536]][tone];
+    const row=look?tone:garment;
+    const edge=look?1:3;panel.width=w-6;panel.height=bounds[row+1]-bounds[row]-2*edge;
+    panel.getContext('2d').drawImage(img,i%3*w+3,bounds[row]+edge,panel.width,panel.height,0,0,panel.width,panel.height);
+    panel.setAttribute('role','img');panel.setAttribute('aria-label',outfit[garment].textContent+' · '+caption.textContent+' · '+['front','side','back'][i]);b.setAttribute('aria-label','View '+(i+1));b.onclick=()=>go(i);
     const mini=panel.cloneNode();mini.getContext('2d').drawImage(panel,0,0);mini.style.cssText='width:100%;height:100%;object-fit:cover;pointer-events:none';b.append(mini);
     ring.append(panel);thumbs.append(b)
    }
