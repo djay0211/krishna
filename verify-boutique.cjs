@@ -23,3 +23,10 @@ if (process.argv.includes('--output')) {
   fs.cpSync(root, out, { recursive: true })
 }
 
+for(const file of fs.readdirSync(root).filter(n=>n.endsWith('.html'))){
+  const page=read(file)
+  const url='https://krishnanadiad.vercel.app/'+(file==='index.html'?'':file)
+  if(!page.includes('rel="canonical" href="'+url+'"')||!read('sitemap.xml').includes('<loc>'+url+'</loc>')) throw Error('Canonical or sitemap mismatch: '+file)
+  if(!page.includes('08:00-21:00')||!page.includes('8 AM')||!page.includes('9 PM')||!page.includes('src="analytics.js"')||page.includes('href="index.html')) throw Error('Inconsistent shop page: '+file)
+  JSON.parse(page.split('application/ld+json">')[1].split('</script>')[0])
+}

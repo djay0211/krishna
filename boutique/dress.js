@@ -22,15 +22,15 @@
  }
  const images=new Map();
  async function render(){
-   const token=++request;
+   const token=++request;label();
    outfit.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===garment)));
    palette.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===tone)));
    const src=['blue','ruby','green','violet','yellow'][tone]+'-look.webp';
    if(!images.has(src)){const img=new Image();img.src=src;images.set(src,img)}
-   const img=images.get(src);await img.decode();if(token!==request)return;
+   const img=images.get(src);try{await img.decode()}catch{if(token===request){ring.replaceChildren();thumbs.replaceChildren();ring.textContent='Preview unavailable';}return}if(token!==request)return;
    const cols=3,rows=3,count=3;
    const w=Math.floor(img.width/cols),h=Math.floor(img.height/rows);
-   ring.replaceChildren();thumbs.replaceChildren();label();
+   ring.replaceChildren();thumbs.replaceChildren();
    for(let i=0;i<count;i++){
     const panel=document.createElement('canvas'),b=document.createElement('button');
     const bounds=[[0,456,981,1536],[0,472,980,1536],[0,468,1024,1536],[0,458,1023,1536],[0,475,1006,1536]][tone];
@@ -44,12 +44,12 @@
    go(0);
    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)ring.animate([{opacity:.35},{opacity:1}],{duration:360})
  }
- outfit.forEach((b,i)=>b.onclick=()=>{garment=i;render()});
- palette.forEach((b,i)=>b.onclick=()=>{tone=i;render()});
+ outfit.forEach((b,i)=>b.onclick=()=>{if(garment!==i)caption.dataset.chosen='no';garment=i;render()});
+ palette.forEach((b,i)=>b.onclick=()=>{caption.dataset.chosen='yes';tone=i;render()});
  one('#prevLook').onclick=()=>go(angle-1);one('#nextLook').onclick=()=>go(angle+1);
  let startX=0,initial=0;
  stage.onpointerdown=e=>{startX=e.clientX;initial=angle;stage.setPointerCapture(e.pointerId)};
  stage.onpointermove=e=>{if(stage.hasPointerCapture(e.pointerId))go(initial+Math.round((startX-e.clientX)/90))};
  stage.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();go(angle+(e.key==='ArrowLeft'?-1:1))}};
- render()
+ const loader=new IntersectionObserver(([entry])=>{if(entry.isIntersecting){loader.disconnect();if(!request)render()}},{rootMargin:'160px'});loader.observe(stage);
 })();
