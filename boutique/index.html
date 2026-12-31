@@ -447,12 +447,6 @@ copyButton.onclick=async()=>{
   copyButton.textContent='Select and copy the message below';
  }
 };
-all('a[href="https://wa.me/919427548302"]').forEach(link=>link.addEventListener('click',event=>{
- if(!['customer','phone','email','message'].some(name=>fitting.elements[name].value.trim()))return;
- event.preventDefault();
- fitting.requestSubmit();
-}));
-
 fitting.onsubmit=e=>{
  e.preventDefault();
  validatePhone();
